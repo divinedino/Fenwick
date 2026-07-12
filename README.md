@@ -22,7 +22,7 @@
 |---|---|
 | 📄 **Document Upload** | PDF, DOCX, TXT, EPUB, PNG, JPG, and more |
 | 🤖 **AI Question Generation** | Multiple choice, short answer, true/false, or mixed |
-| ✅ **Answer Evaluation** | Instant feedback with explanations |
+| ✅ **Answer Evaluation** | AI-graded feedback with explanations |
 | 💬 **Chat with Docs** | Ask anything about your uploaded material |
 | 📊 **Progress Tracking** | View scores and session history |
 | 🌓 **Dark / Light Mode** | Full theme toggle |
