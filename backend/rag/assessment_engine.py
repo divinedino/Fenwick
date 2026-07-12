@@ -16,14 +16,19 @@ logger = logging.getLogger(__name__)
 
 OLLAMA_URL = __import__('os').getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 LLM_MODEL = __import__('os').getenv("DEFAULT_LLM_MODEL", "llama3.2:3b")
+CHAT_LLM_MODEL = __import__('os').getenv("CHAT_LLM_MODEL", "llama3.2:1b")
 
 
-def get_llm(temperature: float = 0.3):
-    return ChatOllama(
-        model=LLM_MODEL,
+def get_llm(temperature: float = 0.3, num_predict: int = 2048, json_mode: bool = True, model: str = None):
+    kwargs = dict(
+        model=model or LLM_MODEL,
         base_url=OLLAMA_URL,
-        temperature=temperature
+        temperature=temperature,
+        num_predict=num_predict,
     )
+    if json_mode:
+        kwargs["format"] = "json"
+    return ChatOllama(**kwargs)
 
 
 def get_context_for_topic(document_id: str, topic_hint: str = "", k: int = 6) -> str:
@@ -64,8 +69,12 @@ def generate_questions(
     }
 
     system_prompt = """You are an educational assessment generator.
-Generate quiz questions as a JSON array. Output ONLY the JSON array, nothing else.
-No explanations, no markdown, no code blocks. Just the raw JSON array starting with [ and ending with ]."""
+Generate quiz questions as a JSON object with a single key "questions" containing an array of question objects.
+Output ONLY the JSON object, nothing else."""
+
+    topic_rule = ""
+    if topic_hint:
+        topic_rule = f"""- The topic focus "{topic_hint}" tells you WHERE in the material to draw questions from — it is a subject area, not an answer. Do NOT make "{topic_hint}" itself the correct_answer unless the question is literally asking to name or define that exact concept. Each question's correct_answer must directly and specifically answer that question's own question_text."""
 
     user_prompt = f"""Study material:
 {context}
@@ -75,20 +84,26 @@ Rules:
 - {type_instructions.get(question_type, type_instructions['mixed'])}
 - {difficulty_instructions.get(difficulty, difficulty_instructions['medium'])}
 - Base questions ONLY on the provided material.
+- Each question's correct_answer must be a direct, specific answer to that exact question_text — verify internally that the answer actually answers the question before including it.
+{topic_rule}
 
-Output ONLY this JSON array (no other text):
-[
-  {{
-    "question_text": "question here",
-    "question_type": "mcq" or "short_answer" or "true_false",
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}} or null,
-    "correct_answer": "A" or "True" or "False" or "model answer text",
-    "explanation": "brief explanation",
-    "difficulty": "{difficulty}"
-  }}
-]"""
+You must generate exactly {count} questions in the array below — not fewer.
 
-    llm = get_llm(temperature=0.4)
+Output ONLY this JSON object (no other text):
+{{
+  "questions": [
+    {{
+      "question_text": "question here",
+      "question_type": "mcq" or "short_answer" or "true_false",
+      "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}} or null,
+      "correct_answer": "A" or "True" or "False" or "model answer text",
+      "explanation": "brief explanation",
+      "difficulty": "{difficulty}"
+    }}
+  ]
+}}"""
+
+    llm = get_llm(temperature=0.4, num_predict=2048)
     messages = [
         SystemMessage(content=system_prompt),
         HumanMessage(content=user_prompt)
@@ -102,19 +117,21 @@ Output ONLY this JSON array (no other text):
     raw = re.sub(r'```', '', raw)
     raw = raw.strip()
 
-    # Extract JSON array — find first [ to last ]
-    start = raw.find('[')
-    end = raw.rfind(']')
-    if start == -1 or end == -1 or end <= start:
-        logger.error(f"No JSON array found in LLM response: {raw[:500]}")
-        raise ValueError("The AI returned an unexpected format. Please try again.")
-
-    json_match_str = raw[start:end+1]
-
     try:
-        questions = json.loads(json_match_str)
+        parsed = json.loads(raw)
     except json.JSONDecodeError as e:
         logger.error(f"JSON parse error: {e}\nRaw: {raw[:500]}")
+        raise ValueError("The AI returned an unexpected format. Please try again.")
+
+    # Handle both a bare array and a single object (or {"questions": [...]})
+    if isinstance(parsed, list):
+        questions = parsed
+    elif isinstance(parsed, dict) and "questions" in parsed and isinstance(parsed["questions"], list):
+        questions = parsed["questions"]
+    elif isinstance(parsed, dict):
+        questions = [parsed]
+    else:
+        logger.error(f"Unexpected JSON shape: {raw[:500]}")
         raise ValueError("The AI returned an unexpected format. Please try again.")
 
     # Validate and clean up
@@ -186,11 +203,12 @@ Respond with this JSON only:
 {{
   "score": 0.0 to 1.0,
   "is_correct": true if score >= 0.7 else false,
-  "feedback": "Constructive feedback explaining what was correct, what was missed, and the key point from the model answer."
+  "feedback": "Brief feedback in 1-2 short sentences: what was correct or missed."
 }}"""
 
+    raw = ""
     try:
-        llm = get_llm(temperature=0.1)
+        llm = get_llm(temperature=0.1, num_predict=2048)
         messages = [
             SystemMessage(content=system_prompt),
             HumanMessage(content=user_prompt)
@@ -217,7 +235,7 @@ Respond with this JSON only:
             "feedback": result.get("feedback", "Answer evaluated.")
         }
     except Exception as e:
-        logger.error(f"LLM evaluation failed: {e}")
+        logger.error(f"LLM evaluation failed: {e}\nRaw response: {raw[:500]}")
 
     # Fallback: simple keyword match
     score = 0.3 if any(w in user_answer_clean.lower() for w in correct_answer.lower().split()) else 0.0
@@ -234,7 +252,7 @@ def chat_with_document(
     chat_history: List[dict] = None
 ) -> str:
     """General Q&A chat with a document."""
-    context_docs = similarity_search(user_message, document_id=document_id, k=5)
+    context_docs = similarity_search(user_message, document_id=document_id, k=10)
     context = "\n\n---\n\n".join([d.page_content for d in context_docs])
 
     history_text = ""
@@ -243,18 +261,22 @@ def chat_with_document(
             role = "Student" if msg["role"] == "user" else "Fenwick"
             history_text += f"{role}: {msg['content']}\n"
 
-    system_prompt = """You are Fenwick, an intelligent offline study assistant.
-Answer questions based on the provided document content.
-Be clear, educational, and concise. If the answer is not in the document, say so honestly."""
+    system_prompt = """You are Fenwick, an intelligent offline study assistant helping a student study an uploaded document.
+The text under "DOCUMENT CONTENT" below is always the actual uploaded document — it has already been provided to you. Never say a document is missing or not mentioned; it is always present in this prompt.
+Answer questions based on the provided document content. Be clear, educational, and concise.
+If a specific answer to the student's question is not in the document, say so honestly — but do not claim the document itself is absent.
 
-    user_prompt = f"""Document content:
+If the student sends a casual greeting or small talk (like "hi", "thanks", "what's up"), respond naturally and briefly — don't ask for clarification or demand a "real" question. A simple, friendly reply is enough before inviting them to ask about the document."""
+
+    user_prompt = f"""=== DOCUMENT CONTENT (this is the uploaded document — always treat it as present) ===
 {context}
+=== END DOCUMENT CONTENT ===
 
 {"Previous conversation:\n" + history_text if history_text else ""}
 
-Student question: {user_message}"""
+Student request: {user_message}"""
 
-    llm = get_llm(temperature=0.3)
+    llm = get_llm(temperature=0.3, num_predict=512, json_mode=False, model=CHAT_LLM_MODEL)
     messages = [
         SystemMessage(content=system_prompt),
         HumanMessage(content=user_prompt)

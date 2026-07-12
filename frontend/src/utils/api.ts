@@ -94,6 +94,11 @@ export const getChatHistory = async (document_id: string): Promise<ChatMessage[]
   return data
 }
 
+export const clearChatHistory = async (document_id: string) => {
+  const { data } = await api.delete(`/chat/${document_id}/history`)
+  return data
+}
+
 // ─── Stats & Ollama ───────────────────────────────────────────────────────
 
 export const getStats = async (): Promise<Stats> => {

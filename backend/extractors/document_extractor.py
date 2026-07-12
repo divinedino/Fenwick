@@ -83,6 +83,11 @@ def extract_image(file_path: str) -> ExtractionResult:
     try:
         import pytesseract
         from PIL import Image
+
+        tesseract_exe = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+        if os.path.exists(tesseract_exe):
+            pytesseract.pytesseract.tesseract_cmd = tesseract_exe
+
         img = Image.open(file_path)
         text = pytesseract.image_to_string(img)
         return ExtractionResult(

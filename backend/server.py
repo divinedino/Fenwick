@@ -17,6 +17,9 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 load_dotenv()
 
 # Setup logging
@@ -394,6 +397,7 @@ def submit_answer(session_id: str, body: AnswerSubmit):
             feedback=result["feedback"]
         )
         db.add(answer)
+        db.flush()
 
         session.answered_questions += 1
 
@@ -509,6 +513,18 @@ def get_chat_history(document_id: str, limit: int = 50):
     finally:
         db.close()
 
+@app.delete("/api/chat/{document_id}/history")
+def clear_chat_history(document_id: str):
+    db = SessionLocal()
+    try:
+        deleted = db.query(ChatMessage).filter(
+            ChatMessage.document_id == document_id
+        ).delete()
+        db.commit()
+        return {"message": "Chat history cleared", "deleted_count": deleted}
+    finally:
+        db.close()
+
 
 # ─── Stats ────────────────────────────────────────────────────────────────────
 
@@ -537,7 +553,21 @@ def get_stats():
     finally:
         db.close()
 
+# ─── Serve Frontend (production build) ────────────────────────────────────
+frontend_dist = Path(__file__).parent.parent / "frontend" / "dist"
+if frontend_dist.exists():
+    app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
 
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str):
+        # Let API routes pass through untouched
+        if full_path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        file_path = frontend_dist / full_path
+        if file_path.is_file():
+            return FileResponse(file_path)
+        return FileResponse(frontend_dist / "index.html")
+    
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("server:app", host="127.0.0.1", port=8000, reload=True)

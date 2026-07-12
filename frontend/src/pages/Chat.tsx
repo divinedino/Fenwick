@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Send, MessageSquare, Bot, User } from 'lucide-react'
-import { listDocuments, sendChatMessage, getChatHistory } from '../utils/api'
+import { Send, MessageSquare, Bot, User, Trash2 } from 'lucide-react'
+import { listDocuments, sendChatMessage, getChatHistory, clearChatHistory } from '../utils/api'
 import type { Document, ChatMessage } from '../types'
 import LoadingSpinner from '../components/LoadingSpinner'
 import ReactMarkdown from 'react-markdown'
@@ -55,6 +55,17 @@ export default function Chat() {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend() }
   }
 
+  const handleClearChat = async () => {
+    if (!selectedDoc || loading) return
+    if (!window.confirm('Clear all chat history for this document? This cannot be undone.')) return
+    try {
+      await clearChatHistory(selectedDoc)
+      setMessages([])
+    } catch (err) {
+      alert('Failed to clear chat history. Please try again.')
+    }
+  }
+
   return (
     <div className="flex flex-col h-full animate-fade-in" style={{ height: 'calc(100vh - 2rem)' }}>
       <div className="mb-4">
@@ -63,7 +74,7 @@ export default function Chat() {
       </div>
 
       {/* Document selector */}
-      <div className="mb-4">
+      <div className="mb-4 flex items-center gap-2">
         {loadingDocs ? (
           <LoadingSpinner size="sm" />
         ) : (
@@ -77,6 +88,16 @@ export default function Chat() {
               <option key={doc.id} value={doc.id}>{doc.original_name}</option>
             ))}
           </select>
+        )}
+        {selectedDoc && messages.length > 0 && (
+          <button
+            onClick={handleClearChat}
+            className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-red-300 dark:hover:border-red-800 transition-colors"
+            title="Clear chat history for this document"
+          >
+            <Trash2 size={14} />
+            Clear
+          </button>
         )}
       </div>
 
