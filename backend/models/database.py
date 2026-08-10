@@ -103,6 +103,16 @@ class ChatMessage(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
+class Flashcard(Base):
+    __tablename__ = "flashcards"
+
+    id = Column(String, primary_key=True, default=generate_id)
+    document_id = Column(String, ForeignKey("documents.id"), nullable=False)
+    front = Column(String, nullable=False)
+    back = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
 def init_db():
     """Create all tables synchronously on startup."""
     engine = create_engine(SYNC_DATABASE_URL, connect_args={"check_same_thread": False})

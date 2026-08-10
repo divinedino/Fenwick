@@ -70,7 +70,7 @@ export default function Assess() {
   if (loading) return <LoadingSpinner className="py-20" label="Loading documents..." />
 
   return (
-    <div className="max-w-2xl space-y-6 animate-fade-in">
+    <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">New Assessment</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

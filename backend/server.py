@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import List, Optional
 from datetime import datetime
 
-from fastapi import FastAPI, File, UploadFile, HTTPException, BackgroundTasks
+from fastapi import FastAPI, File, UploadFile, HTTPException, BackgroundTasks, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -27,7 +27,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 # Initialize DB
-from models.database import init_db, Document, AssessmentSession, Question, UserAnswer, ChatMessage
+from models.database import init_db, Document, AssessmentSession, Question, UserAnswer, ChatMessage, Flashcard
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 
@@ -69,6 +69,10 @@ class ChatRequest(BaseModel):
     document_id: str
     message: str
     chat_history: List[dict] = []
+
+
+class SubjectUpdate(BaseModel):
+    subject: str
 
 
 class OllamaModelSet(BaseModel):
@@ -143,7 +147,7 @@ ALLOWED_EXTENSIONS = {"pdf", "docx", "doc", "txt", "md", "png", "jpg", "jpeg", "
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    subject: str = "General"
+    subject: str = Form("General")
 ):
     ext = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else ""
     if ext not in ALLOWED_EXTENSIONS:
@@ -202,6 +206,23 @@ def list_documents():
             }
             for d in docs
         ]
+    finally:
+        db.close()
+
+
+@app.patch("/api/documents/{doc_id}/subject")
+def update_document_subject(doc_id: str, body: SubjectUpdate):
+    db = SessionLocal()
+    try:
+        doc = db.query(Document).filter(Document.id == doc_id).first()
+        if not doc:
+            raise HTTPException(404, "Document not found")
+        new_subj = body.subject.strip()
+        if not new_subj:
+            new_subj = "General"
+        doc.subject = new_subj
+        db.commit()
+        return {"message": "Subject updated successfully", "subject": doc.subject}
     finally:
         db.close()
 
@@ -323,10 +344,17 @@ def get_session(session_id: str):
         questions = []
         for q in sorted(session.questions, key=lambda x: x.order_index):
             answered = q.answer is not None
+            
+            q_type = q.question_type
+            correct = q.correct_answer.strip() if q.correct_answer else ""
+            if correct.lower() in ["true", "false"]:
+                q_type = "true_false"
+                correct = "True" if correct.lower() == "true" else "False"
+
             questions.append({
                 "id": q.id,
                 "question_text": q.question_text,
-                "question_type": q.question_type,
+                "question_type": q_type,
                 "options": json.loads(q.options) if q.options else None,
                 "difficulty": q.difficulty,
                 "order_index": q.order_index,
@@ -336,7 +364,7 @@ def get_session(session_id: str):
                 "user_answer": q.answer.user_answer if answered else None,
                 "feedback": q.answer.feedback if answered else None,
                 # Only reveal correct answer if answered
-                "correct_answer": q.correct_answer if answered else None,
+                "correct_answer": correct if answered else None,
                 "explanation": q.explanation if answered else None,
             })
 
@@ -526,6 +554,53 @@ def clear_chat_history(document_id: str):
         db.close()
 
 
+@app.get("/api/documents/{doc_id}/flashcards")
+def get_flashcards(doc_id: str):
+    db = SessionLocal()
+    try:
+        doc = db.query(Document).filter(Document.id == doc_id).first()
+        if not doc:
+            raise HTTPException(404, "Document not found")
+        if doc.status != "ready":
+            raise HTTPException(400, "Document is still processing.")
+
+        # Check if flashcards are already generated for this document
+        cards = db.query(Flashcard).filter(Flashcard.document_id == doc_id).all()
+        if cards:
+            return [
+                {"id": c.id, "document_id": c.document_id, "front": c.front, "back": c.back}
+                for c in cards
+            ]
+
+        # Generate new flashcards (limited to 5 for speed on CPU hardware)
+        from rag.assessment_engine import generate_flashcards
+        generated_cards = generate_flashcards(doc_id, count=5)
+
+        # Save to DB
+        db_cards = []
+        for c in generated_cards:
+            # Skip empty or malformed outputs
+            if not c.get("front") or not c.get("back"):
+                continue
+            db_c = Flashcard(
+                document_id=doc_id,
+                front=c.get("front", "").strip(),
+                back=c.get("back", "").strip()
+            )
+            db.add(db_c)
+            db_cards.append(db_c)
+        db.commit()
+
+        # Refetch from DB to make sure we return generated card ids
+        cards = db.query(Flashcard).filter(Flashcard.document_id == doc_id).all()
+        return [
+            {"id": c.id, "document_id": c.document_id, "front": c.front, "back": c.back}
+            for c in cards
+        ]
+    finally:
+        db.close()
+
+
 # ─── Stats ────────────────────────────────────────────────────────────────────
 
 @app.get("/api/stats")
@@ -543,12 +618,33 @@ def get_stats():
         ]
         avg_score = round(sum(scores) / len(scores), 1) if scores else None
 
+        # Calculate subject averages
+        sessions_data = (
+            db.query(AssessmentSession.score, Document.subject)
+            .join(Document, AssessmentSession.document_id == Document.id)
+            .filter(AssessmentSession.completed == True, AssessmentSession.score != None)
+            .all()
+        )
+
+        subject_totals = {}
+        for score, subject in sessions_data:
+            subj = subject or "General"
+            if subj not in subject_totals:
+                subject_totals[subj] = []
+            subject_totals[subj].append(score)
+
+        subject_averages = {
+            subj: round(sum(scores_list) / len(scores_list), 1)
+            for subj, scores_list in subject_totals.items()
+        }
+
         return {
             "total_documents": total_docs,
             "ready_documents": ready_docs,
             "total_sessions": total_sessions,
             "completed_sessions": completed_sessions,
-            "average_score": avg_score
+            "average_score": avg_score,
+            "subject_averages": subject_averages
         }
     finally:
         db.close()

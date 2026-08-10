@@ -54,12 +54,20 @@ export interface Stats {
   total_sessions: number
   completed_sessions: number
   average_score?: number | null
+  subject_averages?: Record<string, number>
 }
 
 export interface OllamaStatus {
   connected: boolean
   models: string[]
   error?: string
+}
+
+export interface Flashcard {
+  id: string
+  document_id: string
+  front: string
+  back: string
 }
 
 export type QuestionType = 'mcq' | 'short_answer' | 'true_false' | 'mixed'

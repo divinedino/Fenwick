@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type {
-  Document, AssessmentSession, ChatMessage, Stats, OllamaStatus
+  Document, AssessmentSession, ChatMessage, Stats, OllamaStatus, Flashcard
 } from '../types'
 
 const api = axios.create({
@@ -32,6 +32,11 @@ export const getDocument = async (id: string): Promise<Document> => {
 
 export const deleteDocument = async (id: string) => {
   const { data } = await api.delete(`/documents/${id}`)
+  return data
+}
+
+export const updateDocumentSubject = async (document_id: string, subject: string) => {
+  const { data } = await api.patch(`/documents/${document_id}/subject`, { subject })
   return data
 }
 
@@ -118,5 +123,10 @@ export const setOllamaModels = async (llm_model: string, embed_model: string) =>
 
 export const checkHealth = async () => {
   const { data } = await api.get('/health')
+  return data
+}
+
+export const getFlashcards = async (document_id: string): Promise<Flashcard[]> => {
+  const { data } = await api.get(`/documents/${document_id}/flashcards`)
   return data
 }

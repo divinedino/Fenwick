@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { CheckCircle, XCircle, ChevronRight, Trophy, RotateCcw } from 'lucide-react'
+import { CheckCircle, XCircle, ChevronRight, Trophy, RotateCcw, Printer } from 'lucide-react'
 import { getSession, submitAnswer } from '../utils/api'
 import type { AssessmentSession, Question } from '../types'
 import LoadingSpinner from '../components/LoadingSpinner'
@@ -96,8 +96,11 @@ export default function TakeAssessment() {
           </p>
 
           <div className="flex gap-3 justify-center">
-            <button onClick={() => navigate('/results')} className="btn-primary">
+            <button onClick={() => navigate('/results')} className="btn-secondary">
               <Trophy size={16} /> View Results
+            </button>
+            <button onClick={() => window.print()} className="btn-primary">
+              <Printer size={16} /> Export Study Sheet
             </button>
             <button onClick={() => navigate('/assess')} className="btn-secondary">
               <RotateCcw size={16} /> New Assessment
@@ -141,7 +144,7 @@ export default function TakeAssessment() {
   }
 
   return (
-    <div className="max-w-2xl space-y-6 animate-fade-in">
+    <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold text-slate-900 dark:text-white">{session.session_name}</h1>
