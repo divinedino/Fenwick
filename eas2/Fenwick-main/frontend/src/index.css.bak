@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-canvas: var(--canvas);
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  
+  --color-border: var(--border);
+  
+  --font-sans: "Nunito", "Quicksand", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: #F4F1EA;
+    --foreground: #2D2D2D;
+    
+    --canvas: #FFFFFF;
+    
+    --primary: #4C9AFF;
+    --secondary: #FFB347;
+    --accent: #FF6B6B;
+    --danger: #FF4949;
+    --success: #2ED573;
+    
+    --border: #2D2D2D;
+    --shadow: rgba(45,45,45,0.35);
+  }
+
+  .dark {
+    --background: #121212;
+    --foreground: #F4F4F4;
+    
+    --canvas: #1A1A1A;
+    --primary: #2C5282; /* Toned down, deeper blue for dark mode */
+    
+    --border: #4A4A4A;
+    --shadow: rgba(0,0,0,0.4);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  /* Custom Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--foreground);
+  }
+}
+
+@layer components {
+  .card {
+    background-color: var(--canvas);
+    border-radius: 24px;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0px var(--shadow);
+  }
+
+  .card-interactive {
+    background-color: var(--canvas);
+    border-radius: 24px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 3px 3px 0px var(--shadow);
+  }
+  .card-interactive:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--shadow);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    transition: transform 0.2s;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0px var(--shadow);
+  }
+  .btn-primary:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--shadow);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    background-color: var(--canvas);
+    color: var(--foreground);
+    transition: transform 0.2s, background-color 0.2s;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0px var(--shadow);
+  }
+  .btn-secondary:hover {
+    background-color: var(--background);
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--shadow);
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    background-color: var(--danger);
+    color: #ffffff;
+    transition: transform 0.2s;
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0px var(--shadow);
+  }
+  .btn-danger:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--shadow);
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 24px;
+    border: 2px solid var(--border);
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: var(--canvas);
+    color: var(--foreground);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input:focus {
+    border-color: var(--primary);
+  }
+  .input::placeholder {
+    color: color-mix(in srgb, var(--foreground) 40%, transparent);
+  }
+
+  select option {
+    background-color: var(--canvas);
+    color: var(--foreground);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+  }
+
+  .badge-green {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
+    background-color: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
+  }
+
+  .badge-yellow {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--secondary) 20%, transparent);
+    background-color: color-mix(in srgb, var(--secondary) 10%, transparent);
+    color: var(--secondary);
+  }
+
+  .badge-red {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--danger) 20%, transparent);
+    background-color: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+  }
+
+  .badge-blue {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+  }
+
+  .badge-gray {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
+    background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* Custom Paper Utilities */
+@utility paper-shadow {
+  box-shadow: 3px 3px 0px var(--shadow);
+}
+@utility paper-shadow-sm {
+  box-shadow: 2px 2px 0px var(--shadow);
+}
+@utility paper-shadow-hover {
+  &:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--shadow);
+  }
+}
+@utility paper-shadow-active {
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px var(--shadow);
+  }
+}
+
+@media print {
+  /* Hide navigation, sidebars, buttons, theme toggles */
+  aside,
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  a[href="/assess"],
+  a[href="/results"] {
+    display: none !important;
+  }
+
+  /* Reset layout constraints and colors for printing */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Reset card colors to white backgrounds with borders and dark text */
+  .card {
+    background: #ffffff !important;
+    border: 2px solid #2D2D2D !important;
+    color: #2D2D2D !important;
+    box-shadow: none !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  h1, h2, h3, h4, p, span, div {
+    color: #2D2D2D !important;
+  }
+
+  /* Force checkmark/cross colors to print correctly */
+  .text-success {
+    color: #2ED573 !important;
+  }
+  .text-danger {
+    color: #FF4949 !important;
+  }
+
+  /* Ensure card contents don't break awkwardly across pages */
+  .card {
+    page-break-inside: avoid !important;
+  }
+}

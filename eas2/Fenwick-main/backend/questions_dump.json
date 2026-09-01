@@ -1,0 +1,410 @@
+[
+  [
+    "aea6ed62-158a-46ec-a16c-56b59e39ec0e",
+    "What was the core principle of Dennard Scaling?",
+    "short_answer",
+    "as transistor dimensions are reduced by a factor \u03ba, voltage and current scale by the same factor"
+  ],
+  [
+    "a30b392b-a92f-43e6-857c-aa8ae98eb9b1",
+    "What was the 'power wall' phenomenon in the semiconductor industry?",
+    "true_false",
+    "B"
+  ],
+  [
+    "2552c6c9-51ee-44bf-a1f5-b836611a3e12",
+    "What was the primary vehicle for continued performance gains after Dennard Scaling effectively ended?",
+    "short_answer",
+    "multi-core designs"
+  ],
+  [
+    "44611fc3-86d3-426c-a509-af81252c8003",
+    "What happened to clock speeds near 3\u20135 GHz for high-performance cores?",
+    "true_false",
+    "B"
+  ],
+  [
+    "7b36e57c-2440-4ace-9fd2-76ed6cb2511c",
+    "What technique partially compensates for the limitations of Dennard Scaling?",
+    "short_answer",
+    "aggressive power gating"
+  ],
+  [
+    "fed22fcd-d945-4952-b5d9-cdc30e5edc8e",
+    "Transistor dimensions were reduced by a factor of \u03ba (typically ~0.7\u00d7 per generation) in Dennard Scaling.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "3b975112-fd27-47d5-8a72-f158634d2bbe",
+    "Dennard Scaling effectively ended around 2004\u20132005.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "97fd2d94-b878-46b4-bfc5-69d7a7af35ae",
+    "The semiconductor industry tracked Dennard Scaling with remarkable fidelity for roughly three decades.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "62cfac82-a3d6-4f5b-930d-dc29641c252c",
+    "Clock frequencies climbed from a few MHz to beyond 3 GHz in the early 2000s under Dennard Scaling.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "902cbf85-fc5a-4c26-b3f9-019a5393164f",
+    "The post-Dennard era has reshaped chip design around specialisation rather than raising clock rates.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "db1cf6c2-b99d-44d0-85ff-e065d487bb86",
+    "Dennard Scaling remains the clearest example in computing history of a physical law driving an industry.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "65e11a81-fc3b-4e01-a8ad-44e184fbfc50",
+    "Each successive node has continued to increase transistor density at a slower rate than classical Moore's Law.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "e77c20de-29b5-4345-ad79-84327fe9ada9",
+    "What year was Dennard Scaling formulated?",
+    "mcq",
+    "B"
+  ],
+  [
+    "deff5f0c-10d3-445a-91c7-596cc47587a2",
+    "What is the core principle of Dennard Scaling?",
+    "mcq",
+    "B"
+  ],
+  [
+    "1655f240-e9e4-49ed-81be-8cc3288db2cd",
+    "What phenomenon occurred around 2004-2005?",
+    "mcq",
+    "D"
+  ],
+  [
+    "9711f91e-c06a-4e78-ba1c-fe989b9eab0b",
+    "What was the primary vehicle for continued performance gains after Dennard Scaling ended?",
+    "mcq",
+    "B"
+  ],
+  [
+    "4933fba6-da33-4847-8c67-1cdb2f4e6da8",
+    "What is one way to extract performance gains without raising clock rates?",
+    "mcq",
+    "B"
+  ],
+  [
+    "f3c397bc-2278-4db3-8b06-fd43022b0944",
+    "What is the name of one novel material being researched to potentially revive voltage scaling?",
+    "mcq",
+    "A"
+  ],
+  [
+    "4c295955-e9cf-481d-a926-75d4942c371f",
+    "What is the typical reduction in transistor dimensions per generation?",
+    "mcq",
+    "A"
+  ],
+  [
+    "43efd92b-0ed7-410c-86e3-1cba8fc769b1",
+    "What is the estimated increase in transistor density with each successive node?",
+    "mcq",
+    "B"
+  ],
+  [
+    "1c205c9d-6ecf-4dea-b084-2af70f111f61",
+    "What type of AI models are versions of AI that have been trained to be very smart but extremely compact?",
+    "mcq",
+    "B"
+  ],
+  [
+    "805b7733-3df6-4303-a9ab-a17257a73e19",
+    "What is the primary advantage of using Small Language Models (SLMs) in the proposed offline AI system?",
+    "short_answer",
+    "They can be quantized to run efficiently on standard consumer hardware with limited RAM."
+  ],
+  [
+    "a4bb8791-2bfe-449a-b262-85cd91891e3c",
+    "What is the primary limitation of rural teachers in using AI due to digital divide and cloud-dependency?",
+    "mcq",
+    "B"
+  ],
+  [
+    "483d97a8-5cff-4804-b803-53d846f7b1d9",
+    "What is the primary benefit of using a 'Privacy-by-Design' framework in the proposed offline AI system?",
+    "short_answer",
+    "It ensures that all data processing happens strictly on the local processor, ensuring data privacy and security."
+  ],
+  [
+    "a2689365-2fc0-44be-9f75-1c0a2e7a55c5",
+    "What is the primary goal of the proposed offline AI system in addressing the digital barricade for teachers?",
+    "mcq",
+    "C"
+  ],
+  [
+    "9fcc4e1b-46b8-4f32-8e19-35f9d76a5ff7",
+    "What is the primary purpose of using Small Language Models (SLMs) in this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "634a1905-eb0e-4d7a-933d-d35af9cc3796",
+    "What is the main challenge faced by rural teachers in using AI?",
+    "short_answer",
+    "Physical inability to reach cloud servers and high data costs"
+  ],
+  [
+    "5354d9b3-115f-47a0-b7d8-8aee06b9b906",
+    "What is the primary benefit of using a 'Privacy-by-Design' framework in this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "16342637-3381-4e6e-bdfc-c97427a0a90b",
+    "What is the primary goal of this project in addressing the digital divide?",
+    "short_answer",
+    "To provide an offline AI system for rural teachers to use without relying on cloud servers"
+  ],
+  [
+    "4b015c52-6d3f-4323-bfaa-e3ae165ebf28",
+    "What is the primary advantage of using Small Language Models (SLMs) with a parameter size under 4 billion?",
+    "short_answer",
+    "They can be quantized to run efficiently on standard consumer hardware with limited RAM"
+  ],
+  [
+    "28ef6c2a-2137-4b6c-8d64-980b038bcbd8",
+    "What type of AI models are versions of AI that have been trained to be very smart but extremely compact?",
+    "mcq",
+    "B"
+  ],
+  [
+    "dbd2d142-cfe2-4262-b1ff-263d9c9104ca",
+    "What is the purpose of quantization in AI models?",
+    "short_answer",
+    "to reduce the precision of the numbers inside the AI's brain, making the file size much smaller and reducing the amount of RAM needed to run it."
+  ],
+  [
+    "6bdeca5a-d1a4-4443-b93a-54000dda4a90",
+    "What is the main benefit of using Small Language Models (SLMs) in this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "02bf9ed2-ed7b-4268-aa6e-49125e188855",
+    "What is the significance of following a 'Privacy-by-Design' framework in this project?",
+    "short_answer",
+    "to ensure that all reading, thinking, and text generation done by the AI happens strictly on the local processor of the user's computer, ensuring data privacy and security."
+  ],
+  [
+    "9bb46fc8-668f-42e6-8891-22585cca5acd",
+    "What is the main aim of this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "e4ce702a-82cd-47ef-b3fa-a08936ef480c",
+    "What type of AI models are versions of AI that have been trained to be very smart but extremely compact?",
+    "mcq",
+    "B"
+  ],
+  [
+    "cb7c04e0-9f0b-41cf-90ed-4b76fe3b3abc",
+    "What is the primary purpose of the 'Privacy-by-Design' framework in this project?",
+    "short_answer",
+    "To ensure that all data processing happens locally on the user's computer"
+  ],
+  [
+    "c2e3ff78-186c-4833-b1c4-0bd077ddcb61",
+    "What is the primary application of this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "d7d66608-6720-4b49-8a20-b3b07c34a810",
+    "What is the expected benefit of using Small Language Models in this project?",
+    "short_answer",
+    "Reduced file size and RAM consumption"
+  ],
+  [
+    "80832057-3613-4e73-a93a-bae3df7e6568",
+    "What is the primary target audience for this project?",
+    "mcq",
+    "B"
+  ],
+  [
+    "0953d735-6ce0-4bdc-a58f-75922c802aea",
+    "What is the primary advantage of using Small Language Models (SLMs) in the proposed offline AI system?",
+    "short_answer",
+    "They can be quantized to run efficiently on standard consumer hardware with limited RAM."
+  ],
+  [
+    "58d616e7-f3e1-4c67-a82c-a615a7756113",
+    "What is the significance of using a 'Privacy-by-Design' framework in the proposed offline AI system?",
+    "short_answer",
+    "It ensures that all data processing happens locally, protecting sensitive student and teaching materials."
+  ],
+  [
+    "a9a046e1-5029-4e22-9c18-e258e891c76d",
+    "What is the primary target location for the proposed offline AI system?",
+    "short_answer",
+    "Rural and Riverine Communities in Nigeria, where internet penetration is limited."
+  ],
+  [
+    "50720fce-0f2a-404b-b7e9-0153ad97d083",
+    "What is Small Language Model (SLM) quantization and its effect on model size?",
+    "short_answer",
+    "Quantization reduces the precision of numbers inside an AI's brain, making file sizes smaller and reducing RAM needed."
+  ],
+  [
+    "1f2acb94-5bef-4eb4-969c-0a6a54d0dbe9",
+    "What is the primary limitation faced by rural teachers in using AI due to digital divide and cloud-dependency?",
+    "short_answer",
+    "Physical inability to reach cloud servers."
+  ],
+  [
+    "56dd21bd-df7c-45c5-8fbc-5102435a7e2a",
+    "Which Small Language Models (SLMs) are chosen for this project due to their parameter size and efficiency?",
+    "short_answer",
+    "Microsoft Phi-3 Mini and TinyLlama."
+  ],
+  [
+    "1c52c301-a5b5-4e4c-8619-c395a84b2298",
+    "What is the primary benefit of using edge computing for this project?",
+    "short_answer",
+    "Ensures data privacy and security by processing AI tasks locally."
+  ],
+  [
+    "34c9a54e-ad6e-4bde-b29d-33a1384405cd",
+    "What is the scope of the proposed offline solution, according to the project?",
+    "short_answer",
+    "Text-based inputs and text-based outputs."
+  ],
+  [
+    "d1b4c039-ccce-4b75-98d6-bf3d1919ccff",
+    "What is the main purpose of Small Language Models (SLMs) in this project?",
+    "short_answer",
+    "To generate questions and assessments for teachers, while being compact and efficient to run on standard consumer hardware."
+  ],
+  [
+    "fe828c52-a06a-4a39-a475-19129b4c7844",
+    "What is the main purpose of Small Language Models (SLMs) in this project?",
+    "short_answer",
+    "To generate questions and assessments for teachers in rural areas with limited internet access."
+  ],
+  [
+    "e2f92b69-f1fb-457b-9b15-dc9fdb93bf96",
+    "What type of AI models are versions of AI that have been trained to be very smart but extremely compact?",
+    "short_answer",
+    "Small Language Models"
+  ],
+  [
+    "30e73376-888a-4b4d-87ec-53fda3eb3728",
+    "What is the purpose of quantization in AI models?",
+    "short_answer",
+    "To reduce the precision of the numbers inside the AI's brain and make the file size smaller."
+  ],
+  [
+    "8d5b60cb-0a64-4e0c-b42a-114aab1f5b42",
+    "What is the main goal of this project?",
+    "short_answer",
+    "To create a standalone desktop application that helps rural teachers use AI without internet access."
+  ],
+  [
+    "758a76e3-1800-4efc-ac07-722befcff28d",
+    "What is the target location type for this project?",
+    "short_answer",
+    "Rural and Riverine Communities"
+  ],
+  [
+    "f7c084cc-543c-4b46-adf9-4f9b46e7e4fe",
+    "What is the main benefit of using a 'Privacy-by-Design' framework for this project?",
+    "short_answer",
+    "It ensures that all data processing happens locally on the user's computer, ensuring data privacy and security."
+  ],
+  [
+    "11198468-85cf-45b0-951e-9c0a6c2b29eb",
+    "What is the primary benefit of using an offline-first system in educational technology?",
+    "short_answer",
+    "Privacy-by-Design"
+  ],
+  [
+    "2b279732-5538-4935-a53f-158932b40042",
+    "True or False: Using public online AI tools poses no security risk for schools even with perfect internet connectivity.",
+    "true_false",
+    "False"
+  ],
+  [
+    "116d6721-40be-4706-96d3-3ddecf5627b0",
+    "What is the primary advantage of using an offline AI system in low-connectivity and resource-constrained environments?",
+    "mcq",
+    "C"
+  ],
+  [
+    "a5c9e7ae-f9fd-4343-a5be-4768cb6f12a8",
+    "What is the primary goal of an offline-first system in educational technology?",
+    "short_answer",
+    "To ensure total data privacy through local processing"
+  ],
+  [
+    "82b6008f-be40-4f23-8a44-677a9d78dafe",
+    "True or False: Using public online AI tools is completely safe for schools.",
+    "true_false",
+    "False"
+  ],
+  [
+    "dd66c09e-3ecd-446d-b070-39f3055047fc",
+    "What is the benefit of using a Local LLM (Offline AI) for generating assessment questions?",
+    "short_answer",
+    "It allows teachers to generate diverse and fresh assessment questions without requiring an internet connection."
+  ],
+  [
+    "7c9b4fd2-5527-41c5-9eff-8dbea7168c8d",
+    "What is the primary advantage of using a 'Privacy-by-Design' approach in educational technology?",
+    "short_answer",
+    "It ensures that sensitive data remains on the local hard drive and processor, maintaining 100% data sovereignty and security."
+  ],
+  [
+    "98a15ab1-f074-4013-98ae-f24f3aa01a86",
+    "Which of the following is a potential risk associated with using public online AI tools in schools?",
+    "mcq",
+    "C"
+  ],
+  [
+    "3f3ff060-3a7b-48f3-8eeb-bc954171539e",
+    "Transistor dimensions are reduced by a factor \u03ba (typically ~0.7\u00d7 per generation), and voltage and current scale by the same factor.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "1d38058a-5b05-493f-ba5e-f890692b3b88",
+    "Dennard Scaling effectively ended around 2004\u20132005 due to exponential increase in quantum-mechanical leakage current.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "2928a0e6-7b3b-446f-843c-2c2fc6a0270a",
+    "The industry pivoted sharply from single-core frequency scaling to multi-core designs as the primary vehicle for continued performance gains after 2004.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "18e3ec7d-2ce3-4a16-9219-c14efb00e946",
+    "FinFET transistors were introduced at 22 nm and partially compensate for the limitations of Dennard Scaling.",
+    "short_answer",
+    "True"
+  ],
+  [
+    "67b29e0f-c425-442d-96c1-42a3a2f673b7",
+    "Dennard Scaling describes a set of rules governing how transistor performance scales as transistors shrink.",
+    "short_answer",
+    "True"
+  ]
+]
