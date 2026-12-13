@@ -16,6 +16,12 @@
 
 ---
 
+## 🖼️ Preview
+
+![Fenwick Offline AI Dashboard](assets/fenwick.png)
+
+---
+
 ## ✨ Features
 
 | | |
